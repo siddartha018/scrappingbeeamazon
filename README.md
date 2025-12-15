@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amazon Reviews with ScrapingBee
 
-## Getting Started
+This app fetches Amazon product details and reviews through the ScrapingBee Amazon product endpoint and renders them in a simple UI.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create `.env.local` and add your ScrapingBee key (keep it private):
+   ```bash
+   SCRAPINGBEE_API_KEY=your_key_here
+   ```
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+4. Open http://localhost:3000 and enter an ASIN (for example, `B0DPDRNSXV`) to fetch product data and reviews.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`GET /api/reviews?asin=<ASIN>&country=<code>&light_request=false`
+- Proxies ScrapingBee product endpoint with defaults tuned for reviews (light_request=false). Supports product params: add_html, autoselect_variant, light_request, screenshot, url, country, currency, device, domain, language, zip_code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`GET /api/product?asin=<ASIN>[&light_request=false]`
+- Generic product proxy that returns the full ScrapingBee payload. Same optional params as above.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`GET /api/search?query=<term>[&pages=1&start_page=1]`
+- Proxies ScrapingBee Amazon search. Optional params: add_html, light_request, screenshot, autoselect_variant, country, currency, device, domain, language, zip_code, category_id, merchant_id, sort_by, pages, start_page.
